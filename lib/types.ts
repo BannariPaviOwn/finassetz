@@ -35,6 +35,7 @@ export type MarketsResponse = {
   ok: boolean;
   updatedAt: string;
   indices: Quote[];
+  world: Quote[];
   notice: string;
 };
 

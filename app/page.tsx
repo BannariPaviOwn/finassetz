@@ -1,9 +1,9 @@
-import { About, Contact, Footer, Hero, Leadership, UsefulSites, WhatsApp } from "@/components/content";
+import { About, Contact, Footer, Hero, Leadership, WhatsApp } from "@/components/content";
 import { Services } from "@/components/services-grid";
 import { Header } from "@/components/header";
-import { MarketBoard, MarketProvider, Ticker } from "@/components/markets";
+import { MarketProvider, Ticker } from "@/components/markets";
 import { ShareTape } from "@/components/share-tape";
-import { RatesBoard } from "@/components/rates";
+import { RateStrip, RatesBoard } from "@/components/rates";
 import { getMarkets } from "@/lib/markets";
 import { getRates } from "@/lib/rates";
 
@@ -18,15 +18,18 @@ export default async function Page() {
         <Header />
         <Ticker />
       </div>
-      <ShareTape />
+      <section className="desk" id="markets">
+        <div className="wrap">
+          <ShareTape />
+          <RateStrip initial={rates} />
+        </div>
+      </section>
       <main>
         <Hero />
-        <MarketBoard />
-        <UsefulSites />
-        <RatesBoard initial={rates} />
         <About />
         <Services />
         <Leadership />
+        <RatesBoard initial={rates} />
         <Contact />
       </main>
       <Footer />

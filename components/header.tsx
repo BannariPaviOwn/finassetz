@@ -1,7 +1,7 @@
 "use client";
 
 import { site } from "@/lib/site";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const links = [
   ["Markets", "#markets"],
@@ -14,17 +14,29 @@ const links = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState("markets");
+
+  useEffect(() => {
+    const nodes = links
+      .map(([, href]) => document.getElementById(href.slice(1)))
+      .filter((node): node is HTMLElement => node != null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) setCurrent(visible.target.id);
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.4] },
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="header">
       <a className="brand" href="#top">
-        <span className="mark" aria-hidden>
-          <svg viewBox="0 0 32 32">
-            <path d="M8 23.5 13.2 11" />
-            <path d="M14.2 25 19.6 9.5" />
-            <path d="M20.4 26.5 26.2 8" />
-          </svg>
-        </span>
+        <img className="brand-mark" src="/mark.png" alt="" />
         <span>
           <strong>FinAssetZ</strong>
           <small>Investment Services</small>
@@ -32,14 +44,14 @@ export function Header() {
       </a>
       <nav className="nav-desktop" aria-label="Primary">
         {links.map(([label, href]) => (
-          <a key={href} href={href}>
+          <a key={href} href={href} className={current === href.slice(1) ? "is-on" : undefined}>
             {label}
           </a>
         ))}
       </nav>
       <div className="header-actions">
-        <a className="btn btn-solid" href={site.login} target="_blank" rel="noopener noreferrer">
-          Client login
+        <a className="btn btn-ink" href={site.login} target="_blank" rel="noopener noreferrer">
+          Client Portal
         </a>
         <button
           className="menu-btn"
@@ -60,7 +72,7 @@ export function Header() {
             </a>
           ))}
           <a href={site.login} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-            Client login
+            Client Portal
           </a>
         </nav>
       ) : null}

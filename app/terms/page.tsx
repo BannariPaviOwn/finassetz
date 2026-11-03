@@ -29,9 +29,7 @@ export default function TermsPage() {
         <h2>Registrations</h2>
         <p>
           FinAssetZ is an AMFI-registered mutual fund distributor and SIF distributor, and an
-          APMI-registered PMS distributor. The ARN and the APMI registration number are confirmed by
-          the desk before an application is made. They are not printed on this site. No IRDAI
-          registration number is published here.
+          APMI-registered PMS distributor. No IRDAI registration number is published here.
         </p>
         <h2>Market figures</h2>
         <p>

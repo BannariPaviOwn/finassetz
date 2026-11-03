@@ -29,10 +29,57 @@ export function Services() {
     };
   }, [active]);
 
+  const modal =
+    service
+      ? createPortal(
+          <div className="service-modal" onClick={() => setActive(null)}>
+            <div
+              className="service-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={titleId}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                className="service-close"
+                type="button"
+                aria-label="Close"
+                ref={closeRef}
+                onClick={() => setActive(null)}
+              >
+                ×
+              </button>
+              <img src={service.image} alt={service.imageAlt} />
+              <div className="service-dialog-body">
+                <p className="eyebrow">The process</p>
+                <h3 id={titleId}>{service.title}</h3>
+                <p className="service-summary">{service.summary}</p>
+                <ol className="service-steps">
+                  {service.steps.map((step, index) => (
+                    <li key={step.title}>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <div>
+                        <strong>{step.title}</strong>
+                        <p>{step.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <p className="service-note">{service.note}</p>
+                <a className="btn btn-solid" href="#contact" onClick={() => setActive(null)}>
+                  Speak with us
+                </a>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )
+      : null;
+
   return (
     <section className="section section-ice" id="services">
       <div className="wrap">
-        <p className="eyebrow">04 — What we distribute</p>
+        <p className="eyebrow">What we distribute</p>
         <div className="section-head">
           <h2>Products and services</h2>
           <p>Need-based distribution across funds, fixed income, markets, insurance and tax planning.</p>
@@ -48,7 +95,6 @@ export function Services() {
               }}
               onClick={() => setActive(index)}
             >
-              <span className="service-index">{String(index + 1).padStart(2, "0")}</span>
               <h3>{item.title}</h3>
               <p>{item.copy}</p>
               <span className="service-more">Know more</span>
@@ -56,51 +102,7 @@ export function Services() {
           ))}
         </div>
       </div>
-      {service
-        ? createPortal(
-            <div className="service-modal" onClick={() => setActive(null)}>
-              <div
-                className="service-dialog"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby={titleId}
-                onClick={(event) => event.stopPropagation()}
-              >
-                <button
-                  className="service-close"
-                  type="button"
-                  aria-label="Close"
-                  ref={closeRef}
-                  onClick={() => setActive(null)}
-                >
-                  ×
-                </button>
-                <img src={service.image} alt={service.imageAlt} />
-                <div className="service-dialog-body">
-                  <p className="eyebrow">{String((active ?? 0) + 1).padStart(2, "0")} — The process</p>
-                  <h3 id={titleId}>{service.title}</h3>
-                  <p className="service-summary">{service.summary}</p>
-                  <ol className="service-steps">
-                    {service.steps.map((step, index) => (
-                      <li key={step.title}>
-                        <span>{String(index + 1).padStart(2, "0")}</span>
-                        <div>
-                          <strong>{step.title}</strong>
-                          <p>{step.text}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                  <p className="service-note">{service.note}</p>
-                  <a className="btn btn-solid" href="#contact" onClick={() => setActive(null)}>
-                    Speak with us
-                  </a>
-                </div>
-              </div>
-            </div>,
-            document.body,
-          )
-        : null}
+      {modal}
     </section>
   );
 }

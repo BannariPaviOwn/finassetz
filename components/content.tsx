@@ -14,12 +14,9 @@ export function Hero() {
   return (
     <section className="hero" id="top">
       <div className="wrap hero-grid">
-        <div>
-          <p className="eyebrow">Chennai · Distribution & execution</p>
+        <div className="hero-copy-block">
           <h1>
-            <span>Aspire</span>
-            <span className="plan">Plan</span>
-            <span>Execute</span>
+            Aspire <span className="plan">Plan</span> Execute
           </h1>
           <p className="lede">We assist in building a brighter future.</p>
           <p className="hero-copy">
@@ -28,28 +25,23 @@ export function Hero() {
             institutions, trusts, family offices, SMEs and non-resident Indians.
           </p>
           <div className="actions">
-            <a className="btn btn-solid" href="#contact">
-              Speak with us
-            </a>
-            <a className="btn btn-line" href={site.login} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-ink" href={site.login} target="_blank" rel="noopener noreferrer">
               Client login
             </a>
+            <a className="btn btn-line" href="#contact">
+              Speak with us
+            </a>
           </div>
-          <ul className="trust">
-            <li>AMFI registered mutual fund distributor and SIF distributor</li>
-            <li>APMI registered PMS distributor</li>
-          </ul>
         </div>
         <aside className="hero-panel">
           <p>Who we work with</p>
           <ul>
             {audiences.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item}>
+                <span>{item}</span>
+              </li>
             ))}
           </ul>
-          <p className="hero-hours">
-            Messages accepted 24×7 by phone, email or WhatsApp. This is not a staffed trading desk.
-          </p>
         </aside>
       </div>
     </section>
@@ -61,7 +53,7 @@ export function About() {
     <section className="section about" id="about">
       <div className="wrap about-panel">
         <div>
-          <p className="eyebrow">03 — The firm</p>
+          <p className="eyebrow">The firm</p>
           <h2>About us</h2>
         </div>
         <div className="prose">
@@ -73,36 +65,6 @@ export function About() {
             The company offers need-based and customised solutions to individuals, corporates,
             institutions, trusts, family offices, SMEs and non-resident individuals.
           </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const siteNotes: Record<string, string> = {
-  NSE: "National Stock Exchange",
-  BSE: "BSE India",
-  Moneycontrol: "Markets and news",
-  CCIL: "Clearing Corporation of India",
-  RBI: "Reserve Bank of India",
-};
-
-export function UsefulSites() {
-  return (
-    <section className="section" id="links">
-      <div className="wrap">
-        <div className="section-head">
-          <h2>Useful sites</h2>
-          <p>The exchanges, the clearing house and the Reserve Bank, opened from this page.</p>
-        </div>
-        <div className="site-list">
-          {site.links.map((link) => (
-            <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-              <span>{siteNotes[link.label]}</span>
-              <strong>{link.label}</strong>
-              <em>Open</em>
-            </a>
-          ))}
         </div>
       </div>
     </section>
@@ -159,24 +121,33 @@ export function Leadership() {
 
 export function Contact() {
   return (
-    <section className="section" id="contact">
-      <div className="wrap split">
-        <div>
-          <p className="eyebrow">06 — Contact</p>
-          <h2>FinAssetZ Investment Services</h2>
-          <p className="lede">Registered office</p>
-          <p>{site.address}</p>
+    <section className="section contact" id="contact">
+      <div className="wrap contact-layout">
+        <div className="contact-copy">
+          <p className="eyebrow">Contact</p>
+          <h2>Speak with the desk</h2>
+          <p className="contact-lead">
+            Reach FinAssetZ in Besant Nagar. Messages by phone, email or WhatsApp wait for the Chennai
+            desk. This is not a trading floor staffed overnight.
+          </p>
+          <div className="contact-office">
+            <span>Registered office</span>
+            <strong>{site.address}</strong>
+          </div>
         </div>
         <div className="contact-card">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-            Message us on WhatsApp
+          <a className="contact-link" href={`mailto:${site.email}`}>
+            <span>Email</span>
+            <strong>{site.email}</strong>
           </a>
-          <p>
-            You can call, email or send a WhatsApp message at any hour. The message waits for the
-            Chennai desk. It is not a trading floor staffed overnight.
-          </p>
+          <a className="contact-link" href={`tel:${site.phoneTel}`}>
+            <span>Phone</span>
+            <strong>{site.phoneDisplay}</strong>
+          </a>
+          <a className="contact-link" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+            <span>WhatsApp</span>
+            <strong>Message the desk</strong>
+          </a>
         </div>
       </div>
     </section>
@@ -189,11 +160,12 @@ export function Footer() {
       <div className="wrap footer-panel">
         <div className="footer-grid">
           <div>
-            <strong>FinAssetZ</strong>
+            <a className="footer-brand" href="#top">
+              <img className="footer-logo" src="/logo.jpg?v=2" alt="FinAssetZ Investment Services" />
+            </a>
             <ul className="reg-marks">
-              <li>AMFI-registered mutual fund distributor and SIF distributor. The ARN is confirmed by the desk before an application. It is not printed on this site.</li>
-              <li>APMI-registered PMS distributor. The APMI registration number is confirmed by the desk before a PMS application.</li>
-              <li>No IRDAI registration number is published here. Insurance is placed with the insurer named on the policy.</li>
+              <li>AMFI-registered mutual fund distributor and SIF distributor.</li>
+              <li>APMI-registered PMS distributor.</li>
             </ul>
           </div>
           <div>
@@ -206,11 +178,6 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a href={site.linkedinCompany} target="_blank" rel="noopener noreferrer">
-                  LinkedIn
-                </a>
-              </li>
             </ul>
           </div>
           <div>

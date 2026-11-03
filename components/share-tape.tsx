@@ -49,7 +49,12 @@ export function ShareTape() {
 
   return (
     <section className="share-tape" aria-label="Nifty 50 share prices">
-      <p className="tape-label">Nifty 50</p>
+      <p className="tape-label">
+        <svg viewBox="0 0 16 16" aria-hidden>
+          <path d="M2 12.5 L6 7.5 L9 10 L14 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        Nifty 50
+      </p>
       {shares.length ? (
         <div className="tape-window">
           <div className="tape-track">
@@ -60,10 +65,9 @@ export function ShareTape() {
                   return (
                     <span className="tape-item" key={`${copy}-${share.symbol}`}>
                       <strong>{share.symbol}</strong>
+                      <span className={`tape-pct ${tone}`}>{formatSigned(share.changePercent)}%</span>
                       <span className="tape-price">{formatNum(share.price)}</span>
-                      <span className={`tape-change ${tone}`}>
-                        {formatSigned(share.change)} ({formatSigned(share.changePercent)}%)
-                      </span>
+                      <span className={`tape-pts ${tone}`}>{formatSigned(share.change)}</span>
                     </span>
                   );
                 })}

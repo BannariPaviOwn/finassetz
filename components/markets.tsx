@@ -2,12 +2,12 @@
 
 import { formatNum, formatSigned } from "@/lib/format";
 import type { MarketsResponse, Quote } from "@/lib/types";
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
 type MarketState = {
   data: MarketsResponse;
   refreshing: boolean;
-  refresh: () => void;
+  refresh: (manual?: boolean) => void;
 };
 
 const MarketContext = createContext<MarketState | null>(null);
@@ -28,8 +28,12 @@ export function MarketProvider({
   const [data, setData] = useState(initial);
   const [refreshing, setRefreshing] = useState(false);
 
-  const refresh = useCallback(async () => {
-    setRefreshing(true);
+  const busy = useRef(false);
+
+  const refresh = useCallback(async (manual = false) => {
+    if (busy.current) return;
+    busy.current = true;
+    if (manual) setRefreshing(true);
     try {
       const response = await fetch("/api/markets", { cache: "no-store" });
       if (!response.ok) return;
@@ -38,14 +42,17 @@ export function MarketProvider({
     } catch {
       /* Keep the last good quote on screen. */
     } finally {
-      setRefreshing(false);
+      busy.current = false;
+      if (manual) setRefreshing(false);
     }
   }, []);
 
   useEffect(() => {
-    const timer = window.setInterval(refresh, 60_000);
+    const timer = window.setInterval(() => {
+      refresh(false);
+    }, 3_000);
     const onVisible = () => {
-      if (document.visibilityState === "visible") refresh();
+      if (document.visibilityState === "visible") refresh(false);
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => {
@@ -94,12 +101,12 @@ export function Ticker() {
   const { data, refreshing, refresh } = useMarkets();
 
   return (
-    <div className="ticker">
+    <div className="ticker" aria-label="Nifty 50 and Sensex">
       <div className="ticker-track">
         {data.indices.length ? (
           data.indices.map((quote) => (
-            <div className="tick" key={quote.symbol}>
-              <span className="tick-name">{quote.shortName}</span>
+            <div className="tick tick-index" key={quote.symbol}>
+              <span className="tick-name">{quote.shortName === "NIFTY" ? "Nifty 50" : "Sensex"}</span>
               <span className="tick-price">{formatNum(quote.price)}</span>
               <Delta quote={quote} />
               <Spark values={quote.spark} up={quote.change >= 0} />
@@ -109,73 +116,14 @@ export function Ticker() {
           <p className="tick-empty">{data.notice}</p>
         )}
       </div>
-      <div className="ticker-meta">
-        <span>{data.ok ? `As of ${data.updatedAt} IST` : "Quotes unavailable"}</span>
-        <button type="button" onClick={refresh} disabled={refreshing}>
-          {refreshing ? "Updating" : "Refresh"}
-        </button>
-      </div>
+      <span className="tick-clock">{data.ok ? `${data.updatedAt} IST` : "Quotes unavailable"}</span>
+      <button className="tick-refresh" type="button" onClick={() => refresh(true)} disabled={refreshing}>
+        <svg viewBox="0 0 16 16" aria-hidden>
+          <path d="M13.2 8a5.2 5.2 0 1 1-1.4-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M13.4 2.8 V5.4 H10.8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        {refreshing ? "Updating" : "Refresh"}
+      </button>
     </div>
-  );
-}
-
-export function MarketBoard() {
-  const { data } = useMarkets();
-
-  return (
-    <section className="section" id="markets">
-      <div className="wrap">
-        <p className="eyebrow">01 — Markets</p>
-        <div className="section-head">
-          <h2>Nifty and Sensex</h2>
-          <p>
-            Both indices update from a free delayed quote. Levels move through the session and stay
-            on the last traded price after the close.
-          </p>
-        </div>
-        {data.indices.length ? (
-          <div className="market-grid">
-            {data.indices.map((quote) => (
-              <article className="quote-card" key={quote.symbol}>
-                <div className="quote-top">
-                  <div>
-                    <p className="exchange">{quote.exchange}</p>
-                    <h3>{quote.name}</h3>
-                  </div>
-                  <Spark values={quote.spark} up={quote.change >= 0} />
-                </div>
-                <p className="quote-price">{formatNum(quote.price)}</p>
-                <Delta quote={quote} />
-                <dl className="stats">
-                  <div>
-                    <dt>Open</dt>
-                    <dd>{formatNum(quote.open)}</dd>
-                  </div>
-                  <div>
-                    <dt>High</dt>
-                    <dd>{formatNum(quote.high)}</dd>
-                  </div>
-                  <div>
-                    <dt>Low</dt>
-                    <dd>{formatNum(quote.low)}</dd>
-                  </div>
-                  <div>
-                    <dt>Prev close</dt>
-                    <dd>{formatNum(quote.previousClose)}</dd>
-                  </div>
-                </dl>
-                <p className="range">
-                  52-week {formatNum(quote.fiftyTwoWeekLow)} – {formatNum(quote.fiftyTwoWeekHigh)}
-                </p>
-                <p className="asof">As of {data.updatedAt} IST</p>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <p className="banner">{data.notice}</p>
-        )}
-        <p className="fine">{data.notice}</p>
-      </div>
-    </section>
   );
 }
