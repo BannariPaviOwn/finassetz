@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 
 const links = [
   ["Markets", "#markets"],
-  ["Rates", "#rates"],
   ["About", "#about"],
   ["Services", "#services"],
   ["Leadership", "#leadership"],
+  ["Rates", "#rates"],
   ["Contact", "#contact"],
 ];
 

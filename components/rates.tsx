@@ -16,7 +16,7 @@ const shortLabel: Record<string, string> = {
   "INR / 1 AED": "AED",
 };
 
-function RateCarousel({
+function RatePanel({
   label,
   rows,
   note,
@@ -28,26 +28,20 @@ function RateCarousel({
   if (!rows.length) return null;
 
   return (
-    <div className="rate-tape-block">
-      <section className="share-tape" aria-label={label}>
-        <p className="tape-label">{label}</p>
-        <div className="tape-window">
-          <div className="tape-track">
-            {[0, 1].map((copy) => (
-              <div className="tape-set" key={copy} aria-hidden={copy === 1}>
-                {rows.map((row) => (
-                  <span className="tape-item rate" key={`${copy}-${row.label}`} title={row.label}>
-                    <strong>{shortLabel[row.label] ?? row.label}</strong>
-                    <span className="tape-price">{row.value}</span>
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      {note ? <p className="rate-tape-note">{note}</p> : null}
-    </div>
+    <article className="rate-panel" aria-label={label}>
+      <header className="rate-panel-head">
+        <h3>{label}</h3>
+      </header>
+      <ul className="rate-panel-list">
+        {rows.map((row) => (
+          <li key={row.label} title={row.label}>
+            <span>{shortLabel[row.label] ?? row.label}</span>
+            <strong>{row.value}</strong>
+          </li>
+        ))}
+      </ul>
+      {note ? <p className="rate-panel-note">{note}</p> : null}
+    </article>
   );
 }
 
@@ -57,9 +51,9 @@ export function RateStrip({ initial }: { initial: RatesResponse }) {
   if (!policy && !exchange) return null;
 
   return (
-    <div className="rate-tapes">
-      {policy ? <RateCarousel label="Policy" rows={policy.rows} /> : null}
-      {exchange ? <RateCarousel label="FBIL" rows={exchange.rows} note={exchange.note} /> : null}
+    <div className="rate-panels">
+      {policy ? <RatePanel label="Policy" rows={policy.rows} /> : null}
+      {exchange ? <RatePanel label="FBIL" rows={exchange.rows} note={exchange.note} /> : null}
     </div>
   );
 }

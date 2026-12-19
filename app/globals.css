@@ -496,19 +496,68 @@ p { margin: 0 0 1rem; }
 .rate-row span { color: var(--muted); }
 .rate-row strong { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; color: var(--navy); }
 .desk { background: #f4f6fb; padding: 10px 0 4px; scroll-margin-top: 140px; }
-.rate-tapes { display: grid; gap: 4px; margin-bottom: 4px; }
-.rate-tape-block { min-width: 0; }
-.rate-tapes .tape-track { animation-duration: 28s; }
-.tape-item.rate {
-  grid-template-columns: 1fr;
-  grid-template-rows: auto auto;
-  min-width: 0;
-  row-gap: 1px;
-  padding: 6px 10px;
+.rate-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 10px 0 12px;
 }
-.tape-item.rate strong { grid-column: 1; grid-row: 1; }
-.tape-item.rate .tape-price { grid-column: 1; grid-row: 2; }
-.rate-tape-note { margin: 0 0 4px 72px; color: var(--muted); font-size: 0.68rem; }
+.rate-panel {
+  min-width: 0;
+  background: white;
+  border: 1px solid rgba(12, 35, 64, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(12, 35, 64, 0.04);
+  overflow: hidden;
+}
+.rate-panel-head {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid rgba(12, 35, 64, 0.06);
+}
+.rate-panel-head h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.rate-panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 6px;
+}
+.rate-panel-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 14px;
+  border-top: 1px solid rgba(12, 35, 64, 0.05);
+}
+.rate-panel-list li:first-child { border-top: 0; }
+.rate-panel-list span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+.rate-panel-list strong {
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.rate-panel-note {
+  margin: 0;
+  padding: 8px 14px 12px;
+  border-top: 1px solid rgba(12, 35, 64, 0.06);
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
 .acc-note { margin: 0; padding: 4px 22px 18px 56px; color: var(--muted); font-size: 0.88rem; }
 
 .split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: flex-start; }
@@ -544,7 +593,7 @@ p { margin: 0 0 1rem; }
 }
 .leader {
   display: grid;
-  grid-template-columns: 1fr 300px;
+  grid-template-columns: 1fr 180px;
   column-gap: 36px;
   align-items: start;
   padding: 28px 32px;
@@ -559,9 +608,10 @@ p { margin: 0 0 1rem; }
   grid-column: 2;
   grid-row: 1 / span 2;
   justify-self: end;
-  width: 300px;
-  height: 300px;
-  border-radius: 36px;
+  width: 180px;
+  height: auto;
+  aspect-ratio: 35 / 45;
+  border-radius: 10px;
   object-fit: cover;
   object-position: center center;
   background: #d7e6f2;
@@ -911,11 +961,11 @@ body.service-open .wa { visibility: hidden; }
   .about-panel { grid-template-columns: 1fr; gap: 18px; padding: 22px 18px; }
   .leader-top { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 22px; }
   .leader-photo {
-    width: min(100%, 320px);
+    width: 180px;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 35 / 45;
     align-self: center;
-    border-radius: 24px;
+    border-radius: 10px;
     grid-column: auto;
     grid-row: auto;
     justify-self: center;
@@ -933,14 +983,14 @@ body.service-open .wa { visibility: hidden; }
 @media (max-width: 640px) {
   .service-grid { grid-template-columns: 1fr; }
   .site-list { grid-template-columns: 1fr; }
-  .leader-photo { width: 100%; align-self: stretch; border-radius: 20px; }
+  .leader-photo { width: 180px; align-self: center; border-radius: 10px; }
   .service-dialog img { height: 190px; }
   .service-dialog-body { padding: 22px 18px 24px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .ticker { overflow: hidden; }
   .tick-clock { display: none; }
   .rate-row { grid-template-columns: 1fr auto; margin-left: 22px; }
-  .rate-tape-note { margin-left: 0; }
+  .rate-panels { grid-template-columns: 1fr; }
   .acc-note { padding-left: 22px; }
   .wa { right: 16px; left: auto; }
 }

@@ -82,7 +82,7 @@ export function Leadership() {
           </div>
           <img
             className="leader-photo"
-            src="/arun-saladi.png?v=5"
+            src="/arun-saladi.png?v=10"
             alt="S. Arun Kumar Saladi, Founder and Managing Partner of FinAssetZ"
           />
         </div>
