@@ -1,41 +1,69 @@
 "use client";
 
 import { site } from "@/lib/site";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const links = [
-  ["Markets", "#markets"],
-  ["About", "#about"],
-  ["Services", "#services"],
-  ["Leadership", "#leadership"],
-  ["Rates", "#rates"],
-  ["Contact", "#contact"],
-];
+  ["Home", "/#markets"],
+  ["About", "/#about"],
+  ["Services", "/#services"],
+  ["Leadership", "/#leadership"],
+  ["Rates", "/#rates"],
+  ["Blogs", "/blogs"],
+  ["Contact", "/#contact"],
+] as const;
+
+function sectionId(href: string) {
+  const hash = href.indexOf("#");
+  return hash >= 0 ? href.slice(hash + 1) : "";
+}
 
 export function Header() {
+  const pathname = usePathname();
+  const onHome = pathname === "/";
   const [open, setOpen] = useState(false);
-  const [current, setCurrent] = useState("markets");
+  const [current, setCurrent] = useState(onHome ? "markets" : "");
 
   useEffect(() => {
+    if (!onHome) {
+      setCurrent("");
+      return;
+    }
+
     const nodes = links
-      .map(([, href]) => document.getElementById(href.slice(1)))
+      .map(([, href]) => sectionId(href))
+      .filter(Boolean)
+      .map((id) => document.getElementById(id))
       .filter((node): node is HTMLElement => node != null);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) setCurrent(visible.target.id);
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.4] },
-    );
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
+
+    const update = () => {
+      const line = Math.min(window.innerHeight * 0.35, 280);
+      let active = "markets";
+      for (const node of nodes) {
+        if (node.getBoundingClientRect().top <= line) active = node.id;
+      }
+      setCurrent(active);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [onHome]);
+
+  function isActive(href: string) {
+    if (href === "/blogs") return pathname === "/blogs" || pathname.startsWith("/blogs/");
+    if (!onHome) return false;
+    return current === sectionId(href);
+  }
 
   return (
     <header className="header">
-      <a className="brand" href="#top">
+      <a className="brand" href={onHome ? "#top" : "/"}>
         <img className="brand-mark" src="/mark.png" alt="" />
         <span>
           <strong>FinAssetZ</strong>
@@ -44,7 +72,7 @@ export function Header() {
       </a>
       <nav className="nav-desktop" aria-label="Primary">
         {links.map(([label, href]) => (
-          <a key={href} href={href} className={current === href.slice(1) ? "is-on" : undefined}>
+          <a key={href} href={href} className={isActive(href) ? "is-on" : undefined}>
             {label}
           </a>
         ))}

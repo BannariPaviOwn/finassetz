@@ -1,24 +1,27 @@
 import { site } from "@/lib/site";
 
-const audiences = [
-  "Individuals",
-  "Corporates",
-  "Institutions",
-  "Trusts",
-  "Family offices",
-  "SMEs",
-  "Non-resident Indians",
-];
+const motto = ["Aspire", "Plan", "Execute"];
 
 export function Hero() {
   return (
     <section className="hero" id="top">
-      <div className="wrap hero-grid">
+      <div className="hero-bg" aria-hidden="true">
+        <img src="/hero-bg.jpg" alt="" />
+      </div>
+      <div className="wrap hero-inner">
         <div className="hero-copy-block">
           <h1>
-            Aspire <span className="plan">Plan</span> Execute
+            {motto.map((word, index) => (
+              <span className="motto-unit" key={word}>
+                {index > 0 ? (
+                  <span className="motto-sep" aria-hidden="true">
+                    ·
+                  </span>
+                ) : null}
+                <span className={word === "Plan" ? "motto-word plan" : "motto-word"}>{word}</span>
+              </span>
+            ))}
           </h1>
-          <p className="lede">We assist in building a brighter future.</p>
           <p className="hero-copy">
             FinAssetZ Investment Services is a professionally managed practice in the distribution and
             execution of financial products, with need-based solutions for individuals, corporates,
@@ -27,22 +30,22 @@ export function Hero() {
           <div className="actions">
             <a className="btn btn-ink" href={site.login} target="_blank" rel="noopener noreferrer">
               Client login
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M5 12h14M13 6l6 6-6 6"
+                />
+              </svg>
             </a>
             <a className="btn btn-line" href="#contact">
               Speak with us
             </a>
           </div>
         </div>
-        <aside className="hero-panel">
-          <p>Who we work with</p>
-          <ul>
-            {audiences.map((item) => (
-              <li key={item}>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
       </div>
     </section>
   );
@@ -52,19 +55,26 @@ export function About() {
   return (
     <section className="section about" id="about">
       <div className="wrap about-panel">
-        <div>
+        <div className="about-intro">
           <p className="eyebrow">The firm</p>
           <h2>About us</h2>
         </div>
-        <div className="prose">
-          <p>
-            FinAssetZ Investment Services (FAIS) is a professionally managed financial services
-            provider, operating in distribution and execution services of various financial products.
-          </p>
-          <p>
-            The company offers need-based and customised solutions to individuals, corporates,
-            institutions, trusts, family offices, SMEs and non-resident individuals.
-          </p>
+        <div className="about-body">
+          <img
+            className="about-photo"
+            src="/about-piggy-bank.png?v=2"
+            alt="Hand placing a gold coin into a navy piggy bank"
+          />
+          <div className="prose">
+            <p>
+              FinAssetZ Investment Services (FAIS) is a professionally managed financial services
+              provider, operating in distribution and execution services of various financial products.
+            </p>
+            <p>
+              The company offers need-based and customised solutions to individuals, corporates,
+              institutions, trusts, family offices, SMEs and non-resident individuals.
+            </p>
+          </div>
         </div>
       </div>
     </section>

@@ -1,62 +1,7 @@
 "use client";
 
-import type { RateRow, RatesResponse } from "@/lib/types";
+import type { RatesResponse } from "@/lib/types";
 import { useState } from "react";
-
-const shortLabel: Record<string, string> = {
-  "Policy Repo Rate": "Repo",
-  "Standing Deposit Facility Rate": "SDF",
-  "Marginal Standing Facility Rate": "MSF",
-  "Bank Rate": "Bank",
-  "Fixed Reverse Repo Rate": "Rev. repo",
-  "INR / 1 USD": "USD",
-  "INR / 1 GBP": "GBP",
-  "INR / 1 EUR": "EUR",
-  "INR / 100 JPY": "100 JPY",
-  "INR / 1 AED": "AED",
-};
-
-function RatePanel({
-  label,
-  rows,
-  note,
-}: {
-  label: string;
-  rows: RateRow[];
-  note?: string;
-}) {
-  if (!rows.length) return null;
-
-  return (
-    <article className="rate-panel" aria-label={label}>
-      <header className="rate-panel-head">
-        <h3>{label}</h3>
-      </header>
-      <ul className="rate-panel-list">
-        {rows.map((row) => (
-          <li key={row.label} title={row.label}>
-            <span>{shortLabel[row.label] ?? row.label}</span>
-            <strong>{row.value}</strong>
-          </li>
-        ))}
-      </ul>
-      {note ? <p className="rate-panel-note">{note}</p> : null}
-    </article>
-  );
-}
-
-export function RateStrip({ initial }: { initial: RatesResponse }) {
-  const policy = initial.groups.find((group) => group.id === "policy");
-  const exchange = initial.groups.find((group) => group.id === "exchange");
-  if (!policy && !exchange) return null;
-
-  return (
-    <div className="rate-panels">
-      {policy ? <RatePanel label="Policy" rows={policy.rows} /> : null}
-      {exchange ? <RatePanel label="FBIL" rows={exchange.rows} note={exchange.note} /> : null}
-    </div>
-  );
-}
 
 export function RatesBoard({ initial }: { initial: RatesResponse }) {
   const [data, setData] = useState(initial);

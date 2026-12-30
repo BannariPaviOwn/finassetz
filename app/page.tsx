@@ -3,7 +3,7 @@ import { Services } from "@/components/services-grid";
 import { Header } from "@/components/header";
 import { MarketProvider, Ticker } from "@/components/markets";
 import { ShareTape } from "@/components/share-tape";
-import { RateStrip, RatesBoard } from "@/components/rates";
+import { RatesBoard } from "@/components/rates";
 import { getMarkets } from "@/lib/markets";
 import { getRates } from "@/lib/rates";
 
@@ -21,7 +21,6 @@ export default async function Page() {
       <section className="desk" id="markets">
         <div className="wrap">
           <ShareTape />
-          <RateStrip initial={rates} />
         </div>
       </section>
       <main>
