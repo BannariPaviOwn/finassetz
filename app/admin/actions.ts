@@ -141,17 +141,15 @@ export async function updateBlogAction(_prev: AdminFormState, formData: FormData
   redirect("/admin");
 }
 
-export async function deleteBlogAction(formData: FormData) {
+export async function deleteBlogAction(_prev: AdminFormState, formData: FormData): Promise<AdminFormState> {
   await requireAdmin();
   const id = String(formData.get("id") ?? "").trim();
   const slug = String(formData.get("slug") ?? "").trim();
-  if (!id) redirect("/admin");
+  if (!id) return { error: "This blog could not be found." };
 
   const existing = await getAdminBlog(id);
   const result = await deleteBlog(id);
-  if (!result.ok) {
-    redirect(`/admin?error=${encodeURIComponent(result.message)}`);
-  }
+  if (!result.ok) return { error: result.message };
 
   if (existing.ok && existing.data?.image_url) {
     await deleteBlogImage(existing.data.image_url);

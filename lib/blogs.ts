@@ -251,12 +251,20 @@ export async function deleteBlog(id: string): Promise<BlogQueryResult<true>> {
     return { ok: false, reason: "unconfigured", message: "Admin is not connected to Supabase yet." };
   }
 
-  const { error } = await client.from("blogs").delete().eq("id", id);
+  const { data, error } = await client.from("blogs").delete().eq("id", id).select("id");
   if (error) {
     return {
       ok: false,
       reason: "error",
       message: queryError(error, "The blog could not be deleted."),
+    };
+  }
+
+  if (!data?.length) {
+    return {
+      ok: false,
+      reason: "error",
+      message: "The blog could not be deleted.",
     };
   }
 

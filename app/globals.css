@@ -1206,6 +1206,8 @@ body.service-open .wa { visibility: hidden; }
 .admin-list strong { color: var(--navy); }
 .admin-delete { color: var(--down); border-color: #f0c9c6; }
 .admin-delete:hover { border-color: var(--down); color: var(--down); }
+.admin-delete-confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
+.admin-delete-confirm .fine { margin: 0; }
 
 @media (max-width: 980px) {
   .admin-head, .admin-list li { flex-direction: column; align-items: stretch; }
